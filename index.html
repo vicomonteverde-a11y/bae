@@ -1,0 +1,637 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Infobae | Noticias de Argentina y el mundo</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Roboto', Arial, sans-serif;
+            background-color: #f5f5f5;
+            line-height: 1.6;
+        }
+
+        /* Header */
+        .top-bar {
+            background-color: #f7e600;
+            padding: 8px 0;
+            border-bottom: 3px solid #000;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 15px;
+        }
+
+        .header-content {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            font-size: 42px;
+            font-weight: 900;
+            color: #000;
+            text-decoration: none;
+            letter-spacing: -2px;
+            font-family: Impact, Arial Black, sans-serif;
+        }
+
+        .header-right {
+            display: flex;
+            align-items: center;
+            gap: 20px;
+        }
+
+        .date {
+            font-size: 12px;
+            color: #333;
+            text-transform: uppercase;
+        }
+
+        .social-icons {
+            display: flex;
+            gap: 10px;
+        }
+
+        .social-icons a {
+            width: 28px;
+            height: 28px;
+            background: #000;
+            color: #f7e600;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-decoration: none;
+            font-size: 14px;
+            border-radius: 50%;
+        }
+
+        /* Navigation */
+        .navbar {
+            background-color: #000;
+            padding: 0;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+
+        .nav-menu {
+            display: flex;
+            list-style: none;
+            overflow-x: auto;
+        }
+
+        .nav-menu li {
+            flex-shrink: 0;
+        }
+
+        .nav-menu a {
+            color: #fff;
+            text-decoration: none;
+            padding: 12px 16px;
+            display: block;
+            font-size: 13px;
+            font-weight: 600;
+            text-transform: uppercase;
+            transition: background 0.3s;
+            white-space: nowrap;
+        }
+
+        .nav-menu a:hover {
+            background-color: #f7e600;
+            color: #000;
+        }
+
+        /* Breaking News Ticker */
+        .ticker {
+            background: #d32f2f;
+            color: white;
+            padding: 8px 0;
+            font-size: 13px;
+            font-weight: bold;
+        }
+
+        .ticker-content {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+
+        .ticker-label {
+            background: #000;
+            padding: 4px 10px;
+            text-transform: uppercase;
+            font-size: 11px;
+        }
+
+        /* Main Content */
+        .main-content {
+            padding: 20px 0;
+        }
+
+        .content-grid {
+            display: grid;
+            grid-template-columns: 1fr 300px;
+            gap: 25px;
+        }
+
+        /* Featured Article */
+        .featured-article {
+            background: #fff;
+            margin-bottom: 25px;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+        }
+
+        .featured-image {
+            width: 100%;
+            height: 450px;
+            object-fit: cover;
+            display: block;
+        }
+
+        .featured-content {
+            padding: 25px;
+        }
+
+        .section-tag {
+            color: #d32f2f;
+            font-size: 12px;
+            font-weight: 700;
+            text-transform: uppercase;
+            margin-bottom: 10px;
+            display: block;
+        }
+
+        .featured-title {
+            font-size: 36px;
+            line-height: 1.2;
+            margin-bottom: 15px;
+            color: #000;
+            font-weight: 700;
+        }
+
+        .featured-summary {
+            font-size: 18px;
+            color: #444;
+            margin-bottom: 15px;
+            line-height: 1.5;
+        }
+
+        .article-meta {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            font-size: 13px;
+            color: #666;
+            margin-bottom: 20px;
+        }
+
+        .author {
+            font-weight: 600;
+            color: #000;
+        }
+
+        .article-body {
+            font-size: 17px;
+            line-height: 1.8;
+            color: #333;
+        }
+
+        .article-body p {
+            margin-bottom: 20px;
+        }
+
+        .article-body strong {
+            color: #000;
+        }
+
+        /* News Grid */
+        .news-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 20px;
+            margin-top: 25px;
+        }
+
+        .news-card {
+            background: #fff;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+            overflow: hidden;
+            transition: transform 0.2s;
+        }
+
+        .news-card:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 4px 8px rgba(0,0,0,0.15);
+        }
+
+        .news-card img {
+            width: 100%;
+            height: 180px;
+            object-fit: cover;
+        }
+
+        .news-card-content {
+            padding: 15px;
+        }
+
+        .news-card h3 {
+            font-size: 16px;
+            line-height: 1.3;
+            color: #000;
+            margin-bottom: 10px;
+        }
+
+        .news-card .section-tag {
+            font-size: 11px;
+            margin-bottom: 8px;
+        }
+
+        /* Sidebar */
+        .sidebar {
+            position: sticky;
+            top: 60px;
+            height: fit-content;
+        }
+
+        .sidebar-section {
+            background: #fff;
+            padding: 20px;
+            margin-bottom: 20px;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+        }
+
+        .sidebar-title {
+            font-size: 16px;
+            font-weight: 700;
+            text-transform: uppercase;
+            border-bottom: 3px solid #f7e600;
+            padding-bottom: 10px;
+            margin-bottom: 15px;
+        }
+
+        .trending-item {
+            padding: 12px 0;
+            border-bottom: 1px solid #eee;
+            display: flex;
+            gap: 12px;
+            align-items: flex-start;
+        }
+
+        .trending-number {
+            font-size: 24px;
+            font-weight: 900;
+            color: #ddd;
+            line-height: 1;
+        }
+
+        .trending-text {
+            font-size: 14px;
+            color: #000;
+            text-decoration: none;
+            line-height: 1.4;
+        }
+
+        .trending-text:hover {
+            color: #d32f2f;
+        }
+
+        /* Footer */
+        .footer {
+            background: #000;
+            color: #fff;
+            padding: 40px 0 20px;
+            margin-top: 40px;
+        }
+
+        .footer-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 30px;
+            margin-bottom: 30px;
+        }
+
+        .footer-column h4 {
+            color: #f7e600;
+            font-size: 14px;
+            margin-bottom: 15px;
+            text-transform: uppercase;
+        }
+
+        .footer-column ul {
+            list-style: none;
+        }
+
+        .footer-column li {
+            margin-bottom: 8px;
+        }
+
+        .footer-column a {
+            color: #aaa;
+            text-decoration: none;
+            font-size: 13px;
+        }
+
+        .footer-column a:hover {
+            color: #fff;
+        }
+
+        .footer-bottom {
+            border-top: 1px solid #333;
+            padding-top: 20px;
+            text-align: center;
+            color: #666;
+            font-size: 12px;
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .content-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .sidebar {
+                position: static;
+            }
+            
+            .news-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .featured-title {
+                font-size: 24px;
+            }
+            
+            .footer-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+
+        /* Links styling */
+        a {
+            text-decoration: none;
+            color: inherit;
+        }
+
+        a:hover {
+            text-decoration: underline;
+        }
+
+        .read-more {
+            display: inline-block;
+            background: #000;
+            color: #f7e600;
+            padding: 10px 20px;
+            text-transform: uppercase;
+            font-size: 12px;
+            font-weight: 700;
+            margin-top: 10px;
+        }
+
+        .read-more:hover {
+            background: #333;
+            text-decoration: none;
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Header -->
+    <header class="top-bar">
+        <div class="container">
+            <div class="header-content">
+                <a href="https://www.infobae.com" class="logo">INFOBAE</a>
+                <div class="header-right">
+                    <span class="date" id="current-date"></span>
+                    <div class="social-icons">
+                        <a href="https://facebook.com/Infobae" target="_blank">f</a>
+                        <a href="https://twitter.com/Infobae" target="_blank">X</a>
+                        <a href="https://instagram.com/infobae" target="_blank">📷</a>
+                        <a href="https://youtube.com/infobae" target="_blank">▶</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Navigation -->
+    <nav class="navbar">
+        <div class="container">
+            <ul class="nav-menu">
+                <li><a href="https://www.infobae.com/ultimas-noticias/">Últimas Noticias</a></li>
+                <li><a href="https://www.infobae.com/politica/">Política</a></li>
+                <li><a href="https://www.infobae.com/economia/">Economía</a></li>
+                <li><a href="https://www.infobae.com/sociedad/">Sociedad</a></li>
+                <li><a href="https://www.infobae.com/deportes/">Deportes</a></li>
+                <li><a href="https://www.infobae.com/tecno/">Tecno</a></li>
+                <li><a href="https://www.infobae.com/show/">Show</a></li>
+                <li><a href="https://www.infobae.com/america/">América</a></li>
+                <li><a href="https://www.infobae.com/opinion/">Opinión</a></li>
+                <li><a href="https://www.infobae.com/videos/">Videos</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <!-- Breaking News -->
+    <div class="ticker">
+        <div class="container">
+            <div class="ticker-content">
+                <span class="ticker-label">Último Momento</span>
+                <span>Esta es una réplica de demostración - Todos los enlaces dirigen al sitio real de Infobae</span>
+            </div>
+        </div>
+    </div>
+
+    <!-- Main Content -->
+    <main class="main-content">
+        <div class="container">
+            <div class="content-grid">
+                <div class="main-column">
+                    
+                    <!-- Artículo Principal Personalizado -->
+                    <article class="featured-article">
+                        <img src="https://via.placeholder.com/1200x450/1a1a2e/f7e600?text=NOTA+EXCLUSIVA" alt="Nota Principal" class="featured-image">
+                        <div class="featured-content">
+                            <span class="section-tag">Exclusivo</span>
+                            <h1 class="featured-title">El proyecto que revoluciona el periodismo digital en la era de la IA</h1>
+                            <p class="featured-summary">Un análisis profundo sobre cómo las nuevas herramientas tecnológicas están transformando la manera de crear y consumir información en América Latina y el mundo.</p>
+                            
+                            <div class="article-meta">
+                                <span class="author">Por Redacción Especial</span>
+                                <span>|</span>
+                                <span id="article-date"></span>
+                            </div>
+
+                            <div class="article-body">
+                                <p><strong>La revolución digital</strong> ha llegado para quedarse. En un contexto donde la información fluye a velocidades inéditas, los medios de comunicación enfrentan el desafío de adaptarse o desaparecer. Este proyecto representa una nueva forma de entender el vínculo entre la tecnología y el periodismo.</p>
+                                
+                                <p>La integración de herramientas de inteligencia artificial en las redacciones ya no es una posibilidad distante, sino una realidad presente. Desde la generación de contenido hasta la personalización de la experiencia del usuario, los límites se expanden cada día.</p>
+                                
+                                <p><strong>Un nuevo paradigma.</strong> Lo que antes requería horas de trabajo manual, hoy puede realizarse en minutos sin sacrificar la calidad ni la precisión. Sin embargo, el elemento humano sigue siendo insustituible cuando se trata de criterio editorial, análisis profundo y la capacidad de conectar con las emociones de la audiencia.</p>
+                                
+                                <p>Los expertos coinciden en que estamos ante un punto de inflexión. "La tecnología debe ser una herramienta al servicio de la verdad, no un reemplazo del pensamiento crítico", señalan desde los principales centros de estudios de comunicación.</p>
+                                
+                                <p>En los próximos meses se esperan anuncios importantes sobre la implementación de estas tecnologías en los grandes grupos mediáticos de la región. La competencia por captar la atención de los lectores nunca fue tan feroz, y la innovación es la única carta para mantenerse relevante.</p>
+
+                                <a href="https://www.infobae.com/tecno/" class="read-more">Ver más en Tecno</a>
+                            </div>
+                        </div>
+                    </article>
+
+                    <!-- Noticias Secundarias (todas linkean a Infobae real) -->
+                    <div class="news-grid">
+                        <a href="https://www.infobae.com/politica/" class="news-card">
+                            <img src="https://via.placeholder.com/400x180/c41e3a/ffffff?text=Política" alt="Política">
+                            <div class="news-card-content">
+                                <span class="section-tag">Política</span>
+                                <h3>Los movimientos estratégicos que definen la agenda política de la semana</h3>
+                            </div>
+                        </a>
+
+                        <a href="https://www.infobae.com/economia/" class="news-card">
+                            <img src="https://via.placeholder.com/400x180/2e7d32/ffffff?text=Economía" alt="Economía">
+                            <div class="news-card-content">
+                                <span class="section-tag">Economía</span>
+                                <h3>Los indicadores económicos que marcan el rumbo de los mercados regionales</h3>
+                            </div>
+                        </a>
+
+                        <a href="https://www.infobae.com/deportes/" class="news-card">
+                            <img src="https://via.placeholder.com/400x180/1565c0/ffffff?text=Deportes" alt="Deportes">
+                            <div class="news-card-content">
+                                <span class="section-tag">Deportes</span>
+                                <h3>La previa de los partidos más importantes del fin de semana</h3>
+                            </div>
+                        </a>
+
+                        <a href="https://www.infobae.com/sociedad/" class="news-card">
+                            <img src="https://via.placeholder.com/400x180/e65100/ffffff?text=Sociedad" alt="Sociedad">
+                            <div class="news-card-content">
+                                <span class="section-tag">Sociedad</span>
+                                <h3>Tendencias sociales que están transformando la vida cotidiana</h3>
+                            </div>
+                        </a>
+                    </div>
+
+                </div>
+
+                <!-- Sidebar -->
+                <aside class="sidebar">
+                    <div class="sidebar-section">
+                        <h3 class="sidebar-title">Lo más visto</h3>
+                        
+                        <div class="trending-item">
+                            <span class="trending-number">1</span>
+                            <a href="https://www.infobae.com/ultimas-noticias/" class="trending-text">Las noticias que marcan la jornada en Argentina y el mundo</a>
+                        </div>
+                        
+                        <div class="trending-item">
+                            <span class="trending-number">2</span>
+                            <a href="https://www.infobae.com/politica/" class="trending-text">Análisis político: los escenarios posibles para el próximo trimestre</a>
+                        </div>
+                        
+                        <div class="trending-item">
+                            <span class="trending-number">3</span>
+                            <a href="https://www.infobae.com/economia/" class="trending-text">Dólar hoy: a cuánto cotiza en los principales bancos</a>
+                        </div>
+                        
+                        <div class="trending-item">
+                            <span class="trending-number">4</span>
+                            <a href="https://www.infobae.com/deportes/" class="trending-text">El fixture completo de las ligas europeas</a>
+                        </div>
+                        
+                        <div class="trending-item">
+                            <span class="trending-number">5</span>
+                            <a href="https://www.infobae.com/show/" class="trending-text">Los estrenos de la semana en streaming</a>
+                        </div>
+                    </div>
+
+                    <div class="sidebar-section">
+                        <h3 class="sidebar-title">Tecno</h3>
+                        <div class="trending-item">
+                            <a href="https://www.infobae.com/tecno/" class="trending-text">Las innovaciones que llegan al mercado tecnológico</a>
+                        </div>
+                        <div class="trending-item">
+                            <a href="https://www.infobae.com/tecno/" class="trending-text">Celulares: comparativa de los mejores modelos 2024</a>
+                        </div>
+                    </div>
+                </aside>
+            </div>
+        </div>
+    </main>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-grid">
+                <div class="footer-column">
+                    <h4>Secciones</h4>
+                    <ul>
+                        <li><a href="https://www.infobae.com/ultimas-noticias/">Últimas Noticias</a></li>
+                        <li><a href="https://www.infobae.com/politica/">Política</a></li>
+                        <li><a href="https://www.infobae.com/economia/">Economía</a></li>
+                        <li><a href="https://www.infobae.com/sociedad/">Sociedad</a></li>
+                        <li><a href="https://www.infobae.com/deportes/">Deportes</a></li>
+                    </ul>
+                </div>
+                
+                <div class="footer-column">
+                    <h4>Ediciones</h4>
+                    <ul>
+                        <li><a href="https://www.infobae.com/america/">Infobae América</a></li>
+                        <li><a href="https://www.infobae.com/mexico/">Infobae México</a></li>
+                        <li><a href="https://www.infobae.com/colombia/">Infobae Colombia</a></li>
+                        <li><a href="https://www.infobae.com/peru/">Infobae Perú</a></li>
+                    </ul>
+                </div>
+                
+                <div class="footer-column">
+                    <h4>Redes</h4>
+                    <ul>
+                        <li><a href="https://facebook.com/Infobae">Facebook</a></li>
+                        <li><a href="https://twitter.com/Infobae">Twitter / X</a></li>
+                        <li><a href="https://instagram.com/infobae">Instagram</a></li>
+                        <li><a href="https://youtube.com/infobae">YouTube</a></li>
+                    </ul>
+                </div>
+                
+                <div class="footer-column">
+                    <h4>Legal</h4>
+                    <ul>
+                        <li><a href="https://www.infobae.com/politica-de-privacidad/">Política de Privacidad</a></li>
+                        <li><a href="https://www.infobae.com/terminos-de-uso/">Términos de Uso</a></li>
+                        <li><a href="https://www.infobae.com/contacto/">Contacto</a></li>
+                    </ul>
+                </div>
+            </div>
+            
+            <div class="footer-bottom">
+                <p>&copy; 2024 Infobae - Todos los derechos reservados. Este es un proyecto de demostración.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Fecha actual
+        const dateElement = document.getElementById('current-date');
+        const articleDate = document.getElementById('article-date');
+        const now = new Date();
+        
+        const options = { weekday: 'long', year: 'numeric', month: 'long', day: 'numeric' };
+        const dateString = now.toLocaleDateString('es-AR', options);
+        
+        if (dateElement) dateElement.textContent = dateString;
+        if (articleDate) articleDate.textContent = dateString + ' | 15:30';
+    </script>
+
+</body>
+</html>
